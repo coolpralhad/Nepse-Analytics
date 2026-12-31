@@ -4,7 +4,7 @@
 **Version:** 1.0\
 **Status:** Working baseline\
 **Market:** Nepal Stock Exchange (NEPSE)\
-**Checkpoint:** 2026-12-27
+**Checkpoint:** 2026-12-31
 
 ## 1. Purpose
 
@@ -452,7 +452,7 @@ Generated code is not complete until reviewed and tested.
 
 ## 13. Current project checkpoint
 
-**Checkpoint date:** 2026-12-29
+**Checkpoint date:** 2026-12-31
 
 Reported complete:
 
@@ -477,6 +477,16 @@ Reported complete:
     and missing-data rules.
 4.  Expose stable analytics through APIs after the calculation contracts
     are reviewed.
+
+## Technical-analysis API checkpoint
+
+**Checkpoint date:** 2026-12-31
+
+The `GET /analytics/securities/{symbol}/technical` endpoint is implemented.
+It exposes persisted OHLCV and technical indicators, supports date and window
+parameters, converts missing values to JSON null, and returns explicit 404 and
+422 responses for unknown symbols and invalid requests. The API has focused
+TestClient coverage and the full backend suite has 71 passing tests.
 
 ------------------------------------------------------------------------
 

@@ -1,7 +1,7 @@
-
 from fastapi import FastAPI, HTTPException
 from sqlalchemy import text
 
+from app.api.analytics import router as analytics_router
 from app.db.session import engine
 
 
@@ -10,6 +10,8 @@ app = FastAPI(
     description="Market analytics and swing trading platform",
     version="1.0.0",
 )
+
+app.include_router(analytics_router)
 
 
 @app.get("/")

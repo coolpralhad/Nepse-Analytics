@@ -52,8 +52,20 @@ period labels are retained as provider supplied; a shared metric taxonomy is
 needed before combining providers or calculating ratios. Market breadth does
 not substitute for an official index series or market-cap weighting.
 
-The backend test suite currently has 59 passing tests, including isolated
-PostgreSQL integration checks and Alembic revision coverage.
+The backend test suite currently has 71 passing tests, including API coverage,
+isolated PostgreSQL integration checks, and Alembic revision coverage.
+
+## Technical-analysis API
+
+`GET /analytics/securities/{symbol}/technical` exposes the technical-analysis
+service through FastAPI. It supports optional `start_date` and `end_date`
+filters plus configurable SMA, EMA, RSI, ATR, volatility, and periods-per-year
+parameters. Missing indicator values are returned as JSON `null` rather than
+floating-point NaN values.
+
+The endpoint returns `404` for an unknown or ambiguous NEPSE symbol, `422` for
+invalid date ranges or indicator parameters, and `200` with an empty `rows`
+list for a known security with no stored OHLCV in the requested range.
 
 ## Screening primitives
 
