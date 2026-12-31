@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Node.js
+node_modules/
+.next/
+dist/
+
+# Database
+*.db
+*.sqlite
+
+# Market data
+data/raw/*
+data/processed/*
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# AI/editor local configuration
+.continue/
